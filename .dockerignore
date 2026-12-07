@@ -1,0 +1,20 @@
+# Ignora pastas de cache do Python e ambientes virtuais locais
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+env/
+
+# Ignora variáveis de ambiente e configurações pessoais do VS Code
+.env
+.vscode/
+
+# Ignora arquivos temporários, banco local de testes e relatórios exportados
+*.db
+*.sqlite3
+*.pdf
+*.docx
+*.xlsx
+*.csv
+*.xml

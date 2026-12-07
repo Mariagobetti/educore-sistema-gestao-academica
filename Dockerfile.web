@@ -1,0 +1,34 @@
+# Utiliza a imagem oficial leve do Python 3.11 baseada em Debian Slim
+FROM python:3.11-slim
+
+# Define o diretório de trabalho interno dentro do container
+WORKDIR /app
+
+# Evita que o Python gere arquivos .pyc e força a saída de logs em tempo real no terminal
+ENV PYTHONDONTWRITEBYTECODE=1
+ENV PYTHONUNBUFFERED=1
+
+# Instala fontes TrueType (DejaVu) para suportar acentos na geração de comprovantes PDF e curl para o healthcheck
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    fonts-dejavu-core \
+    curl \
+    && rm -rf /var/lib/apt/lists/*
+
+# Copia primeiro o arquivo de dependências para aproveitar o cache de camadas do Docker
+COPY requirements.txt .
+
+# Instala todas as bibliotecas Python necessárias (Flask, fpdf2, openpyxl, python-docx, etc.)
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Copia todo o código-fonte do projeto para dentro do diretório /app do container
+COPY . .
+
+# Expõe a porta 5000 onde o servidor web Flask ficará escutando
+EXPOSE 5000
+
+# Verifica a cada 30 segundos se a rota /health do portal web está respondendo corretamente
+HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
+  CMD curl -f http://localhost:5000/health || exit 1
+
+# Comando padrão executado ao iniciar o container: sobe o portal web como módulo Python
+CMD ["python", "-m", "web.app"]

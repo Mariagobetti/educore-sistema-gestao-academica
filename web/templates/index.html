@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduCore | Portal de Graduação e Gestão Acadêmica</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy-dark: #001f5c;
+            --navy-primary: #002b7a;
+            --blue-accent: #0066ff;
+            --blue-hover: #0052cc;
+            --bg-light: #f4f7fb;
+            --card-bg: #ffffff;
+            --text-dark: #0f172a;
+            --text-muted: #475569;
+            --border-color: #cbd5e1;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* NAVBAR */
+        header {
+            background-color: var(--navy-dark);
+            color: #ffffff;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.25rem;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+        }
+
+        .brand span.divider {
+            font-weight: 300;
+            opacity: 0.4;
+        }
+
+        .brand span.subtitle {
+            font-weight: 400;
+            font-size: 1.05rem;
+            opacity: 0.9;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: opacity 0.2s;
+        }
+
+        nav a:hover {
+            opacity: 0.8;
+        }
+
+        /* HERO BANNER */
+        .hero {
+            background: linear-gradient(115deg, rgba(0, 31, 92, 0.94) 0%, rgba(0, 62, 168, 0.85) 100%),
+                        url('https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1600&q=80') center/cover;
+            color: #ffffff;
+            padding: 4.5rem 8%;
+            display: grid;
+            grid-template-columns: 1.3fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .hero h1 {
+            font-size: 2.75rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            line-height: 1.15;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            opacity: 0.92;
+            max-width: 540px;
+            margin-bottom: 2rem;
+        }
+
+        .btn-hero {
+            display: inline-block;
+            background-color: var(--blue-accent);
+            color: #ffffff;
+            padding: 0.85rem 1.8rem;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background 0.2s, transform 0.15s;
+            box-shadow: 0 4px 14px rgba(0, 102, 255, 0.35);
+        }
+
+        .btn-hero:hover {
+            background-color: var(--blue-hover);
+            transform: translateY(-2px);
+        }
+
+        .hero-box {
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 12px;
+            padding: 2rem;
+        }
+
+        .hero-box h3 {
+            font-size: 1.15rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .hero-box ul {
+            padding-left: 1.25rem;
+        }
+
+        .hero-box li {
+            margin-bottom: 0.6rem;
+            font-size: 0.98rem;
+        }
+
+        /* CONTAINER GERAL */
+        .container {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 3.5rem 5%;
+        }
+
+        .section-title {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid #e2e8f0;
+            margin-bottom: 2rem;
+        }
+
+        .section-title span {
+            color: var(--blue-accent);
+            font-weight: 500;
+        }
+
+        /* CURSOS */
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .course-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(15, 23, 42, 0.05);
+            border: 1px solid #e2e8f0;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .course-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.09);
+        }
+
+        .course-img {
+            height: 170px;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        .course-body {
+            padding: 1.5rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .course-badge {
+            display: inline-block;
+            background: #eff6ff;
+            color: var(--blue-accent);
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 0.25rem 0.65rem;
+            border-radius: 6px;
+            margin-bottom: 0.75rem;
+            width: fit-content;
+        }
+
+        .course-body h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+        }
+
+        .course-body p {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            margin-bottom: 1.25rem;
+            flex: 1;
+        }
+
+        .btn-select-course {
+            background: none;
+            border: none;
+            color: var(--blue-accent);
+            font-weight: 600;
+            font-size: 0.92rem;
+            cursor: pointer;
+            text-align: left;
+            padding: 0;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-select-course:hover {
+            text-decoration: underline;
+        }
+
+        /* FORMULÁRIO */
+        .form-card {
+            background: var(--card-bg);
+            padding: 2.25rem;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 15px rgba(15, 23, 42, 0.04);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.25rem;
+        }
+
+        .col-span-2 {
+            grid-column: span 2;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 0.45rem;
+            color: var(--text-dark);
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 0.72rem 0.9rem;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 0.95rem;
+            color: var(--text-dark);
+            background-color: #ffffff;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--blue-accent);
+            box-shadow: 0 0 0 3px rgba(0, 102, 255, 0.12);
+        }
+
+        .consent-box {
+            margin-top: 1.5rem;
+            padding: 1.25rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            background-color: #f8fafc;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .checkbox-row {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            cursor: pointer;
+        }
+
+        .checkbox-row input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            accent-color: var(--blue-accent);
+        }
+
+        .form-actions {
+            margin-top: 1.75rem;
+            display: flex;
+            justify-content: center;
+        }
+
+        .btn-submit {
+            background-color: var(--blue-accent);
+            color: #ffffff;
+            border: none;
+            padding: 0.9rem 3rem;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.15s;
+            box-shadow: 0 4px 12px rgba(0, 102, 255, 0.25);
+        }
+
+        .btn-submit:hover {
+            background-color: var(--blue-hover);
+            transform: translateY(-1px);
+        }
+
+        /* SOBRE O PROJETO */
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .about-card {
+            background: var(--card-bg);
+            padding: 1.75rem;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            border-left: 4px solid var(--blue-accent);
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+        }
+
+        .about-icon {
+            font-size: 1.5rem;
+            margin-bottom: 0.75rem;
+            display: inline-block;
+        }
+
+        .about-card h3 {
+            color: var(--navy-dark);
+            font-size: 1.1rem;
+            margin-bottom: 0.65rem;
+        }
+
+        .about-card p {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: var(--navy-dark);
+            color: #ffffff;
+            text-align: center;
+            padding: 1.75rem 5%;
+            font-size: 0.88rem;
+            margin-top: 2rem;
+        }
+
+        footer a {
+            color: #93c5fd;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* ALERTA DE FEEDBACK (FLASK FLASH) */
+        .alert-success {
+            background-color: #dcfce7;
+            border: 1px solid #86efac;
+            color: #166534;
+            padding: 1rem 1.25rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+        }
+
+        @media (max-width: 900px) {
+            .hero {
+                grid-template-columns: 1fr;
+            }
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            .col-span-2 {
+                grid-column: span 1;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="brand">
+            🎓 EDUCORE <span class="divider">|</span> <span class="subtitle">Graduação</span>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#cursos">Cursos</a></li>
+                <li><a href="#inscricao">Inscreva-se</a></li>
+                <li><a href="#sobre-projeto">Sobre o Projeto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div>
+            <h1>Vestibular 2027</h1>
+            <p>Faça sua inscrição na EduCore e acompanhe sua matrícula integrada em tempo real com nossa plataforma acadêmica.</p>
+            <a href="#inscricao" class="btn-hero">Fazer inscrição agora</a>
+        </div>
+        <div class="hero-box">
+            <h3>Ciclo(s) da Graduação:</h3>
+            <ul>
+                <li>Ciclo 2027 para cursos <strong>PRESENCIAIS</strong></li>
+                <li>Ciclo 2027 para cursos <strong>SEMIPRESENCIAL e EAD</strong></li>
+            </ul>
+        </div>
+    </section>
+
+    <main class="container">
+        <!-- SEÇÃO CURSOS -->
+        <section id="cursos" style="margin-bottom: 4rem;">
+            <h2 class="section-title">Nossos <span>Cursos de Graduação</span></h2>
+            <div class="courses-grid">
+                <article class="course-card">
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80" alt="Sistemas de Informação" class="course-img">
+                    <div class="course-body">
+                        <span class="course-badge">8 Semestres (Bacharelado) • Semipresencial / EAD</span>
+                        <h3>Sistemas de Informação</h3>
+                        <p>Gestão estratégica de TI corporativa, governança de dados, arquitetura de sistemas e transformação digital.</p>
+                        <button type="button" class="btn-select-course" onclick="selecionarCurso('Sistemas de Informação')">
+                            Selecionar este curso →
+                        </button>
+                    </div>
+                </article>
+
+                <article class="course-card">
+                    <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=80" alt="Análise e Desenvolvimento de Sistemas" class="course-img">
+                    <div class="course-body">
+                        <span class="course-badge">5 Semestres (Tecnólogo) • Presencial / EAD</span>
+                        <h3>Análise e Desenvolvimento de Sistemas</h3>
+                        <p>Desenvolvimento full-stack, engenharia de software ágil, bancos de dados relacionais e computação em nuvem.</p>
+                        <button type="button" class="btn-select-course" onclick="selecionarCurso('Análise e Desenvolvimento de Sistemas')">
+                            Selecionar este curso →
+                        </button>
+                    </div>
+                </article>
+
+                <article class="course-card">
+                    <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=800&q=80" alt="Engenharia de Software" class="course-img">
+                    <div class="course-body">
+                        <span class="course-badge">8 Semestres (Bacharelado) • Presencial</span>
+                        <h3>Engenharia de Software</h3>
+                        <p>Projeto de arquiteturas escaláveis, qualidade de software, automação de testes e integração contínua.</p>
+                        <button type="button" class="btn-select-course" onclick="selecionarCurso('Engenharia de Software')">
+                            Selecionar este curso →
+                        </button>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- SEÇÃO FORMULÁRIO -->
+        <section id="inscricao" style="margin-bottom: 4rem;">
+            <h2 class="section-title">Seus <span>dados</span></h2>
+
+            {% with messages = get_flashed_messages() %}
+              {% if messages %}
+                {% for message in messages %}
+                  <div class="alert-success">{{ message }}</div>
+                {% endfor %}
+              {% endif %}
+            {% endwith %}
+
+            <div class="form-card">
+                <form action="/cadastrar" method="POST">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="nome">Nome completo *</label>
+                            <input type="text" id="nome" name="nome" placeholder="Digite o seu nome completo" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">E-mail *</label>
+                            <input type="email" id="email" name="email" placeholder="seuemail@exemplo.com.br" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="cpf">CPF *</label>
+                            <input type="text" id="cpf" name="cpf" placeholder="000.000.000-00" maxlength="14" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="data_nascimento">Data de nascimento *</label>
+                            <input type="text" id="data_nascimento" name="data_nascimento" placeholder="DD/MM/AAAA" maxlength="10" required>
+                        </div>
+
+                        <div class="form-group col-span-2">
+                            <label for="curso">Curso desejado *</label>
+                            <select id="curso" name="curso" required>
+                                <option value="Análise e Desenvolvimento de Sistemas">Análise e Desenvolvimento de Sistemas</option>
+                                <option value="Sistemas de Informação">Sistemas de Informação</option>
+                                <option value="Engenharia de Software">Engenharia de Software</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group col-span-2">
+                            <label for="modalidade">Modalidade de ensino *</label>
+                            <select id="modalidade" name="modalidade">
+                                <option value="Presencial">Presencial</option>
+                                <option value="Semipresencial">Semipresencial</option>
+                                <option value="EAD">100% EAD</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="consent-box">
+                        <label class="checkbox-row">
+                            <input type="checkbox" name="lgpd" required checked>
+                            <span>Declaro que li e estou ciente da Política de Privacidade e LGPD da EduCore. (obrigatório)</span>
+                        </label>
+                        <label class="checkbox-row">
+                            <input type="checkbox" name="newsletter" checked>
+                            <span>Quero receber novidades da EduCore sobre cursos, processos seletivos e bolsas por e-mail. (opcional)</span>
+                        </label>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn-submit">Continuar</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- SEÇÃO SOBRE O PROJETO -->
+        <section id="sobre-projeto">
+            <h2 class="section-title">Sobre o <span>Projeto</span></h2>
+            <div class="about-grid">
+                <div class="about-card">
+                    <span class="about-icon">🧩</span>
+                    <h3>Arquitetura Híbrida (Web + Desktop)</h3>
+                    <p>Projetado para simular um ecossistema acadêmico real: o portal web em Flask capta novas matrículas e sincroniza os dados diretamente com o painel administrativo desktop em Python/Tkinter.</p>
+                </div>
+
+                <div class="about-card">
+                    <span class="about-icon">⚙️</span>
+                    <h3>Automação e Fluxo de Dados</h3>
+                    <p>Integra persistência relacional em SQLite, disparo automático de confirmações por e-mail via SMTP, importação em lote por planilhas Excel/CSV e exportação de relatórios em PDF e DOCX.</p>
+                </div>
+
+                <div class="about-card">
+                    <span class="about-icon">🐳</span>
+                    <h3>Padronização com Docker</h3>
+                    <p>Estruturado com Dockerfiles dedicados e Docker Compose para isolar as aplicações web e desktop, garantindo portabilidade e facilidade de implantação em qualquer ambiente.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>EduCore • Plataforma Corporativa de Gestão Acadêmica • Desenvolvido por <strong>Maria Luiza Gobeti</strong> (Python, Flask, Tkinter & Docker)</p>
+    </footer>
+
+    <script>
+        // Preenche o curso ao clicar no card e rola até o formulário
+        function selecionarCurso(nomeCurso) {
+            const selectCurso = document.getElementById('curso');
+            selectCurso.value = nomeCurso;
+            document.getElementById('inscricao').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Máscara automática de CPF
+        document.getElementById('cpf').addEventListener('input', function (e) {
+            let v = e.target.value.replace(/\D/g, '');
+            if (v.length > 11) v = v.slice(0, 11);
+            v = v.replace(/(\d{3})(\d)/, '$1.$2');
+            v = v.replace(/(\d{3})(\d)/, '$1.$2');
+            v = v.replace(/(\d{3})(\d{1,2})$/, '$1-$2');
+            e.target.value = v;
+        });
+
+        // Máscara automática de Data (DD/MM/AAAA)
+        document.getElementById('data_nascimento').addEventListener('input', function (e) {
+            let v = e.target.value.replace(/\D/g, '');
+            if (v.length > 8) v = v.slice(0, 8);
+            v = v.replace(/(\d{2})(\d)/, '$1/$2');
+            v = v.replace(/(\d{2})(\d)/, '$1/$2');
+            e.target.value = v;
+        });
+    </script>
+</body>
+</html>

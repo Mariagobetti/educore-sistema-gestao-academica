@@ -1,0 +1,25 @@
+services:
+  # Serviço 1: Portal Web Institucional e Vestibular (Flask)
+  educore-web:
+    build:
+      context: .                     # Usa a raiz do projeto como contexto de build
+      dockerfile: Dockerfile.web     # Instruções de construção da imagem web
+    container_name: educore_web      # Nome amigável para identificar o container no Docker Desktop
+    ports:
+      - "5000:5000"                  # Mapeia a porta 5000 do container para http://localhost:5000 no Windows
+    volumes:
+      - ./data_base:/app/data_base   # Compartilha a pasta do banco SQLite com o host e com o container desktop
+    restart: unless-stopped          # Reinicia automaticamente o servidor web em caso de falha inesperada
+
+  # Serviço 2: Sistema Corporativo Desktop (Tkinter / ttkbootstrap)
+  educore-desktop:
+    build:
+      context: .                         # Usa a raiz do projeto como contexto de build
+      dockerfile: Dockerfile.desktop     # Instruções de construção da imagem desktop
+    container_name: educore_desktop      # Nome amigável para o container da interface gráfica
+    environment:
+      - DISPLAY=host.docker.internal:0.0 # Encaminha a janela gráfica X11 do container para o servidor gráfico do Windows (VcXsrv/WSLg)
+    volumes:
+      - ./data_base:/app/data_base       # Aponta para exatamente o mesmo banco SQLite utilizado pelo portal web
+    depends_on:
+      - educore-web                      # Garante que o serviço web suba primeiro e configure o modo WAL no SQLite
